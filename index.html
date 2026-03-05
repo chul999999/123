@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>역사란 무엇인가? — 1차시 형성평가</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #f5f0e8;
+    --aged: #e8dfc8;
+    --accent: #8b3a1a;
+    --accent-light: #c45e2e;
+    --rule: #c8b89a;
+    --muted: #7a6e5f;
+    --success: #2d5a27;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--paper);
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 31px,
+        var(--rule) 31px,
+        var(--rule) 32px
+      );
+    min-height: 100vh;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--ink);
+    padding: 0 0 80px;
+  }
+
+  /* Header */
+  .header {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 36px 24px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 8px,
+      rgba(255,255,255,0.015) 8px,
+      rgba(255,255,255,0.015) 16px
+    );
+  }
+  .header-sub {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--rule);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    position: relative;
+  }
+  .header-accent {
+    display: inline-block;
+    color: #d4824a;
+  }
+
+  /* Main container */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Student info card */
+  .info-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    margin: 32px 0 24px;
+    padding: 24px 28px;
+    box-shadow: 2px 3px 0 var(--rule);
+  }
+  .info-card-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--aged);
+    padding-bottom: 10px;
+  }
+  .info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 12px;
+  }
+  .info-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .info-field input {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .info-field input:focus {
+    border-color: var(--accent);
+    background: white;
+  }
+
+  /* Question blocks */
+  .question-block {
+    background: white;
+    border: 1px solid var(--rule);
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 0 var(--rule);
+    animation: fadeUp 0.4s ease both;
+  }
+  .question-block:nth-child(1) { animation-delay: 0.05s; }
+  .question-block:nth-child(2) { animation-delay: 0.1s; }
+  .question-block:nth-child(3) { animation-delay: 0.15s; }
+  .question-block:nth-child(4) { animation-delay: 0.2s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .q-num {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #d4824a;
+    line-height: 1;
+    min-width: 28px;
+  }
+  .q-text {
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #e8dfc8;
+  }
+  .q-hint {
+    font-size: 11.5px;
+    color: #9a8e7e;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .question-body {
+    padding: 18px 20px;
+  }
+
+  /* Answer fields */
+  textarea.answer {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea.answer:focus {
+    border-color: var(--accent);
+    background-color: #faf7f1;
+  }
+
+  .answer-short-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+  .answer-short-row input {
+    padding: 10px 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .answer-short-row input:focus {
+    border-color: var(--accent);
+    background: white;
+  }
+  .tilde {
+    font-size: 20px;
+    color: var(--muted);
+    text-align: center;
+    font-family: 'Nanum Myeongjo', serif;
+  }
+  .unit-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 6px;
+  }
+
+  /* Submit */
+  .submit-wrap {
+    margin-top: 32px;
+    text-align: center;
+  }
+
+  #submitBtn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 16px 56px;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    box-shadow: 3px 4px 0 #5c2210;
+    transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+  }
+  #submitBtn:hover {
+    background: var(--accent-light);
+  }
+  #submitBtn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 2px 0 #5c2210;
+  }
+  #submitBtn:disabled {
+    background: var(--muted);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* Status messages */
+  #statusMsg {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 24px;
+    transition: opacity 0.3s;
+  }
+  #statusMsg.success { color: var(--success); }
+  #statusMsg.error   { color: var(--accent); }
+  #statusMsg.loading { color: var(--muted); }
+
+  /* Success overlay */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,18,8,0.85);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .success-overlay.show { display: flex; }
+  .success-box {
+    background: var(--paper);
+    border: 2px solid var(--accent);
+    padding: 40px 48px;
+    text-align: center;
+    max-width: 360px;
+    animation: popIn 0.3s cubic-bezier(.175,.885,.32,1.275);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+  .success-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  .success-box h2 {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--success);
+  }
+  .success-box p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* Grading feedback */
+  .grade-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .grade-badge.show { opacity: 1; transform: translateY(0); }
+  .grade-badge.correct { background: #e8f5e4; color: #2d5a27; border: 1px solid #9ecf96; }
+  .grade-badge.wrong   { background: #fdf0ec; color: #8b3a1a; border: 1px solid #e8a98a; }
+  .grade-badge.missing { background: #fdf5e0; color: #7a5500; border: 1px solid #e0c96a; }
+
+  .missing-words {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .missing-tag {
+    padding: 3px 10px;
+    background: #fff0db;
+    border: 1px solid #e0aa50;
+    border-radius: 2px;
+    font-size: 12px;
+    color: #7a5500;
+  }
+
+  @media (max-width: 480px) {
+    .info-row { grid-template-columns: 1fr 1fr; }
+    .info-row .info-field:last-child { grid-column: 1 / -1; }
+    #submitBtn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-sub">중학교 역사 · 1차시 형성평가</div>
+  <h1>역사란 <span class="header-accent">무엇인가</span>?</h1>
+</div>
+
+<div class="container">
+
+  <!-- 학생 정보 -->
+  <div class="info-card">
+    <div class="info-card-title">학생 정보</div>
+    <div class="info-row">
+      <div class="info-field">
+        <label>반</label>
+        <input type="number" id="class" placeholder="예) 3" min="1" max="20">
+      </div>
+      <div class="info-field">
+        <label>번호</label>
+        <input type="number" id="number" placeholder="예) 15" min="1" max="50">
+      </div>
+      <div class="info-field">
+        <label>이름</label>
+        <input type="text" id="name" placeholder="이름을 입력하세요">
+      </div>
+    </div>
+  </div>
+
+  <!-- 문항들 -->
+  <div class="question-block">
+    <div class="question-header">
+      <span class="q-num">1</span>
+      <div>
+        <div class="q-text">역사란 무엇인가요?</div>
+        <div class="q-hint">제시어: 인간, 시간, 공간, 과거, 인류의 출현 — 모두 포함하여 서술하세요.</div>
+      </div>
+    </div>
+    <div class="question-body">
+      <textarea class="answer" id="ans1" placeholder="답변을 자유롭게 작성하세요…" oninput="gradeQ1()"></textarea>
+      <div id="grade1" class="grade-badge"></div>
+      <div id="missing1" class="missing-words"></div>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-header">
+      <span class="q-num">2</span>
+      <div>
+        <div class="q-text">19세기는 몇 년부터 몇 년까지인가요?</div>
+        <div class="q-hint">힌트: 1세기 = 1~100년, 2세기 = 101~200년, 3세기 = 201~300년</div>
+      </div>
+    </div>
+    <div class="question-body">
+      <div class="answer-short-row">
+        <input type="number" id="ans2_start" placeholder="시작 연도" oninput="gradeQ2()">
+        <span class="tilde">~</span>
+        <input type="number" id="ans2_end" placeholder="끝 연도" oninput="gradeQ2()">
+      </div>
+      <div class="unit-label">년</div>
+      <div id="grade2" class="grade-badge"></div>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-header">
+      <span class="q-num">3</span>
+      <div>
+        <div class="q-text">기원전 3,500년은 지금으로부터 약 몇 년 전인가요?</div>
+      </div>
+    </div>
+    <div class="question-body">
+      <input type="number" id="ans3" placeholder="숫자만 입력"
+        style="width:100%;padding:10px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:2px;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:var(--ink);outline:none;transition:border-color .2s;"
+        onfocus="this.style.borderColor='var(--accent)';this.style.background='white';"
+        onblur="this.style.borderColor='var(--rule)';this.style.background='var(--paper)';"
+        oninput="gradeQ3()">
+      <div class="unit-label">년 전</div>
+      <div id="grade3" class="grade-badge"></div>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-header">
+      <span class="q-num">4</span>
+      <div>
+        <div class="q-text">역사 사료(史料)에는 어떤 것이 있나요?</div>
+      </div>
+    </div>
+    <div class="question-body">
+      <textarea class="answer" id="ans4" placeholder="알고 있는 사료의 종류와 예시를 작성하세요…"></textarea>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-header">
+      <span class="q-num">5</span>
+      <div>
+        <div class="q-text">역사 선생님께 하고 싶은 말</div>
+        <div class="q-hint">수업 소감, 궁금한 점, 건의사항 등 자유롭게 적어주세요 😊</div>
+      </div>
+    </div>
+    <div class="question-body">
+      <textarea class="answer" id="ans5" placeholder="선생님께 전하고 싶은 말을 자유롭게 써주세요…" style="min-height:80px;background:#fff8f5;"></textarea>
+    </div>
+  </div>
+
+  <!-- 제출 -->
+  <div class="submit-wrap">
+    <button id="submitBtn" onclick="submitAnswers()">제출하기</button>
+    <div id="statusMsg"></div>
+  </div>
+
+</div>
+
+<!-- 성공 오버레이 -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">✅</div>
+    <h2>제출 완료!</h2>
+    <p id="successDetail">답변이 선생님의 스프레드시트에<br>성공적으로 전달되었습니다.</p>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwNjd9VymEr0K-sjPkE8NR5HLZQjnfzujJ6Qk_H3YC618i07fBXtAawOLSqFSvS3C8y/exec";
+
+  // ── 채점 함수 ──────────────────────────────────────
+  const Q1_KEYWORDS = ['인간', '시간', '공간', '과거', '인류의 출현'];
+
+  function showBadge(id, correct, msg) {
+    const el = document.getElementById(id);
+    el.className = 'grade-badge ' + (correct ? 'correct' : 'wrong') + ' show';
+    el.innerHTML = (correct ? '✅ ' : '❌ ') + msg;
+  }
+
+  function gradeQ1() {
+    const val = document.getElementById('ans1').value;
+    if (!val.trim()) {
+      document.getElementById('grade1').className = 'grade-badge';
+      document.getElementById('missing1').innerHTML = '';
+      return;
+    }
+    const missing = Q1_KEYWORDS.filter(w => !val.includes(w));
+    const missingEl = document.getElementById('missing1');
+    if (missing.length === 0) {
+      showBadge('grade1', true, '제시어를 모두 포함했습니다!');
+      missingEl.innerHTML = '';
+    } else {
+      showBadge('grade1', false, `제시어 ${missing.length}개가 빠져 있어요`);
+      missingEl.innerHTML = missing.map(w => `<span class="missing-tag">「${w}」 누락</span>`).join('');
+    }
+  }
+
+  function gradeQ2() {
+    const s = parseInt(document.getElementById('ans2_start').value);
+    const e = parseInt(document.getElementById('ans2_end').value);
+    if (isNaN(s) || isNaN(e)) { document.getElementById('grade2').className = 'grade-badge'; return; }
+    const correct = s === 1801 && e === 1900;
+    showBadge('grade2', correct, correct ? '정답입니다!' : '다시 생각해 보세요.');
+  }
+
+  function gradeQ3() {
+    const v = parseInt(document.getElementById('ans3').value);
+    if (isNaN(v)) { document.getElementById('grade3').className = 'grade-badge'; return; }
+    const correct = v === 5500 || v === 5526;
+    showBadge('grade3', correct, correct ? '정답입니다!' : '다시 생각해 보세요.');
+  }
+
+  // ── 제출 ──────────────────────────────────────────
+  async function submitAnswers() {
+    const classVal  = document.getElementById('class').value.trim();
+    const numVal    = document.getElementById('number').value.trim();
+    const nameVal   = document.getElementById('name').value.trim();
+    const ans1      = document.getElementById('ans1').value.trim();
+    const ans2start = document.getElementById('ans2_start').value.trim();
+    const ans2end   = document.getElementById('ans2_end').value.trim();
+    const ans3      = document.getElementById('ans3').value.trim();
+    const ans4      = document.getElementById('ans4').value.trim();
+    const ans5      = document.getElementById('ans5').value.trim();
+
+    const setStatus = (msg, cls) => {
+      const el = document.getElementById('statusMsg');
+      el.textContent = msg;
+      el.className = cls;
+    };
+
+    if (!classVal || !numVal || !nameVal) {
+      setStatus('⚠ 반, 번호, 이름을 모두 입력해주세요.', 'error');
+      return;
+    }
+    if (!ans1 || !ans2start || !ans2end || !ans3 || !ans4) {
+      setStatus('⚠ 모든 문항에 답변을 작성해주세요.', 'error');
+      return;
+    }
+    if (SCRIPT_URL === "여기에_Apps_Script_URL_붙여넣기") {
+      setStatus('⚠ 선생님: Apps Script URL이 설정되지 않았습니다.', 'error');
+      return;
+    }
+
+    // 채점 결과 계산
+    const missingKw = Q1_KEYWORDS.filter(w => !ans1.includes(w));
+    const q1result  = missingKw.length === 0 ? '정답' : `오답 (누락: ${missingKw.join(', ')})`;
+    const s = parseInt(ans2start), e2 = parseInt(ans2end);
+    const q2result  = (s === 1801 && e2 === 1900) ? '정답' : `오답 (제출: ${ans2start}~${ans2end})`;
+    const v3 = parseInt(ans3);
+    const q3result  = (v3 === 5500 || v3 === 5526) ? '정답' : `오답 (제출: ${ans3})`;
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    setStatus('전송 중…', 'loading');
+
+    const payload = {
+      class: classVal, number: numVal, name: nameVal,
+      ans1, q1result,
+      ans2: `${ans2start} ~ ${ans2end}`, q2result,
+      ans3, q3result,
+      ans4,
+      ans5: ans5 || '(없음)',
+      timestamp: new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })
+    };
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById('successDetail').innerHTML =
+        `<strong>${classVal}반 ${numVal}번 ${nameVal}</strong> 학생의 답변이<br>선생님의 스프레드시트에 전달되었습니다.`;
+      document.getElementById('successOverlay').classList.add('show');
+    } catch (err) {
+      setStatus('❌ 전송에 실패했습니다. 인터넷 연결을 확인해주세요.', 'error');
+      btn.disabled = false;
+    }
+  }
+
+  document.querySelectorAll('.info-field input').forEach((el, i, arr) => {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && arr[i+1]) { e.preventDefault(); arr[i+1].focus(); }
+    });
+  });
+</script>
+</body>
+</html>
